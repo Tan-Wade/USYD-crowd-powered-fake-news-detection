@@ -1,6 +1,7 @@
 CS31-1-backend/firestore-debug.log
 *.log
-CS31-1-backend/firestore-debug.log
 .DS_Store
-.DS_Store
-CS31-1-backend/firestore-debug.log
+
+# 配置文件（包含敏感信息）
+**/.runtimeconfig.json
+*.runtimeconfig.json
