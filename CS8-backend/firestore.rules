@@ -1,0 +1,57 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 现有规则（临时开放，需要在生产环境中收紧）
+    match /{document=**} {
+      allow read, write: if request.time < timestamp.date(2025, 5, 12);
+    }
+    
+    // 如果需要在生产环境中更严格的规则，可以使用以下模板：
+    /*
+    // Tweets collection
+    match /tweets/{tweetId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Votes collection
+    match /votes/{voteId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth.uid == resource.data.user_id;
+    }
+    
+    // Comments collection
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth.uid == resource.data.author_id;
+    }
+    
+    // Users and commenters collections
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if request.auth.uid == userId;
+    }
+    
+    match /commenters/{username} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+    
+    // Tweet analysis - 只读
+    match /tweet_analysis/{tweetId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    
+    // Conversations - 只读
+    match /conversations/{conversationId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    */
+  }
+}

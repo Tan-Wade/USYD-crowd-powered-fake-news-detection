@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Tweet Credibility UI - New Design",
+  "version": "1.0",
+  "description": "A Chrome extension for crowdsourced fake news detection on Twitter/X with new UI design",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "identity",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://twitter.com/*",
+    "https://x.com/*",
+    "https://api.twitter.com/*",
+    "https://australia-southeast1-cs8project-8a3b4.cloudfunctions.net/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://twitter.com/*",
+        "https://x.com/*"
+      ],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
